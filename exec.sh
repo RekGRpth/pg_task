@@ -34,6 +34,9 @@ cat <<EOF
 #if PG_VERSION_NUM >= 110000 && PG_VERSION_NUM < 130000
 static bool stmt_timeout_active = false;
 #endif
+#if PG_VERSION_NUM >= 180000
+static bool doing_extended_query_message = false;
+#endif
 static bool xact_started = false;
 static CachedPlanSource *unnamed_stmt_psrc = NULL;
 EOF
